@@ -37,7 +37,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/> to view the timetable. The Django admin is available at <http://127.0.0.1:8000/admin/>.
+Open <http://127.0.0.1:55516/> to view the timetable.
 
 For deployments, set a persistent `DJANGO_SECRET_KEY` environment variable and configure `DEBUG` and `ALLOWED_HOSTS` for your environment.
 
