@@ -1,36 +1,46 @@
 # Ex02 Time Table
-## Date:
 
-## AIM
-To write a html webpage page to display your slot timetable.
+## Aim
 
-## ALGORITHM
-### STEP 1
-Create a Django-admin Interface.
+Create a Django webpage that displays a weekly class timetable using an HTML table.
 
-### STEP 2
-Create an App inside the Django project.
+## Project
 
-### STEP 2
-Create a static folder uder the created App and insert HTML code.
+- Django project: `slot_timetable`
+- Django app: `timetable`
+- Page template: `templates/timetable/home.html`
+- The timetable currently contains sample course names and rooms. Update the schedule in `timetable/views.py` to use your own slots.
 
-### STEP 3
-Create a simple table using ```<table>``` tag in html with the relevant attributes.
+## Run locally
 
-### STEP 4
-Add rows using ```<tr>``` tag.
+Create and activate a virtual environment, install Django, apply migrations, and start the development server.
 
-### STEP 5
-Add your course schedule using ```<td>``` tag.
+### Windows PowerShell
 
-### STEP 6
-Execute the program using runserver command.
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+```
 
-## PROGRAM
+### macOS / Linux
 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+```
 
-## OUTPUT
+Open <http://127.0.0.1:8000/> to view the timetable. The Django admin is available at <http://127.0.0.1:8000/admin/>.
 
+For deployments, set a persistent `DJANGO_SECRET_KEY` environment variable and configure `DEBUG` and `ALLOWED_HOSTS` for your environment.
 
-## RESULT
-The program for creating slot timetable using basic HTML tags is executed successfully.
+## Result
+
+The Django development server renders a responsive weekly timetable with days, class times, course names, rooms, and break periods.

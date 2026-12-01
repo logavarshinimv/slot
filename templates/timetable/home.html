@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>EX02 Time Table</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #17233c;
+            background: #f5f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-width: 320px; }
+        .page { width: min(1380px, calc(100% - 48px)); margin: 0 auto; padding: 46px 0 56px; }
+        .topline { display: flex; align-items: center; gap: 10px; color: #596984; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .topline-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: #e6edff; color: #345ee8; font-size: 15px; }
+        h1 { margin: 22px 0 8px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.045em; line-height: 1.1; }
+        .subtitle { margin: 0; color: #72809a; font-size: 15px; }
+        .summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 30px 0 18px; }
+        .date-card { display: flex; align-items: center; gap: 12px; }
+        .date-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #e8ecf3; border-radius: 12px; background: #fff; color: #345ee8; font-size: 19px; }
+        .date-label { margin-bottom: 3px; color: #8591a6; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .date-value { color: #263552; font-size: 14px; font-weight: 700; }
+        .sample-note { padding: 9px 13px; border: 1px solid #f1dfaa; border-radius: 10px; background: #fff9e9; color: #86650e; font-size: 12px; line-height: 1.45; }
+        .table-card { overflow: hidden; border: 1px solid #e8ecf3; border-radius: 16px; background: #fff; box-shadow: 0 10px 35px rgb(34 54 92 / 5%); }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; min-width: 850px; border-collapse: separate; border-spacing: 0; text-align: left; }
+        thead th { height: 60px; padding: 0 16px; border-bottom: 1px solid #e8ecf3; background: #fafbfe; color: #6d7a93; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+        thead th:first-child { width: 142px; padding-left: 22px; }
+        tbody th { width: 142px; padding: 14px 14px 14px 22px; border-bottom: 1px solid #edf0f5; color: #62708b; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        tbody td { height: 78px; padding: 9px 8px; border-bottom: 1px solid #edf0f5; border-left: 1px solid #f0f2f6; vertical-align: middle; }
+        tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+        .class { min-height: 56px; padding: 10px 11px; border-left: 3px solid; border-radius: 7px; }
+        .subject { display: block; color: #263552; font-size: 12px; font-weight: 750; line-height: 1.35; }
+        .room { display: block; margin-top: 5px; color: #77849b; font-size: 10px; }
+        .blue { border-color: #4b70ed; background: #eef2ff; }
+        .violet { border-color: #9565d7; background: #f5efff; }
+        .green { border-color: #32a47c; background: #eaf8f2; }
+        .orange { border-color: #e59a38; background: #fff5e8; }
+        .pink { border-color: #df7196; background: #fff0f5; }
+        .neutral { border-color: #8c9bb2; background: #f2f5f9; }
+        .break-cell { background: #fcfcfe; }
+        .break-label { color: #8691a3; font-size: 11px; font-weight: 700; text-align: center; }
+        .lunch-cell { background: #fafbfc; }
+        .lunch-label { color: #99a2b1; font-size: 11px; font-weight: 700; text-align: center; }
+        .legend { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 17px 21px; border-top: 1px solid #edf0f5; color: #6e7b92; font-size: 11px; }
+        .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: #4b70ed; }
+        .legend-dot.violet { background: #9565d7; }
+        .legend-dot.green { background: #32a47c; }
+        .legend-dot.orange { background: #e59a38; }
+        .legend-dot.pink { background: #df7196; }
+        footer { margin-top: 20px; color: #98a2b3; font-size: 11px; text-align: center; }
+        @media (max-width: 640px) {
+            .page { width: min(100% - 28px, 1380px); padding-top: 28px; }
+            .summary { align-items: flex-start; flex-direction: column; }
+            .sample-note { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="topline"><span class="topline-mark" aria-hidden="true">▦</span> Student planner <span aria-hidden="true">/</span> Exercise 02</div>
+        <h1>Weekly time table</h1>
+        <p class="subtitle">Your week at a glance. Stay organised, one class at a time.</p>
+
+        <section class="summary" aria-label="Timetable details">
+            <div class="date-card">
+                <span class="date-icon" aria-hidden="true">▣</span>
+                <div>
+                    <div class="date-label">Date</div>
+                    <div class="date-value">{% now "l, F j, Y" %}</div>
+                </div>
+            </div>
+            <div class="sample-note">Sample timetable — replace these courses and rooms with your own schedule.</div>
+        </section>
+
+        <section class="table-card" aria-label="Weekly class timetable">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Time</th>
+                            {% for day in days %}<th scope="col">{{ day }}</th>{% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                        <tr>
+                            <th scope="row">{{ row.time }}</th>
+                            {% for slot in row.slots %}
+                            <td class="{% if slot.style == 'break' %}break-cell{% elif slot.style == 'lunch' %}lunch-cell{% endif %}">
+                                {% if slot.style == 'break' %}
+                                    <div class="break-label">{{ slot.subject }}</div>
+                                {% elif slot.style == 'lunch' %}
+                                    <div class="lunch-label">{{ slot.subject }}</div>
+                                {% else %}
+                                    <div class="class {{ slot.style }}">
+                                        <span class="subject">{{ slot.subject }}</span>
+                                        <span class="room">{{ slot.room }}</span>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="legend" aria-label="Course color key">
+                <span class="legend-item"><span class="legend-dot"></span> Web Technology</span>
+                <span class="legend-item"><span class="legend-dot violet"></span> Mathematics / Project</span>
+                <span class="legend-item"><span class="legend-dot green"></span> Data Structures</span>
+                <span class="legend-item"><span class="legend-dot orange"></span> Computer Networks</span>
+                <span class="legend-item"><span class="legend-dot pink"></span> Database Systems</span>
+            </div>
+        </section>
+        <footer>EX02 · Time Table · Built with Django</footer>
+    </main>
+</body>
+</html>
