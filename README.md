@@ -1,6 +1,6 @@
-##Ex02 Time Table##
-##Date:03-12-2026##
-##AIM##
+Ex02 Time Table
+Date:04-12-2026
+AIM
 To write a html webpage page to display your slot timetable.
 
 ALGORITHM
@@ -26,8 +26,6 @@ STEP 6
 Execute the program using runserver command.
 
 PROGRAM
-
-
 OUTPUT
 <img width="1470" height="956" alt="Screenshot 2026-12-01 at 10 21 34 AM" src="https://github.com/user-attachments/assets/3eb718ae-7680-4d4d-bf84-bdfc71991645" />
 
