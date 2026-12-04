@@ -1,6 +1,6 @@
-Ex02 Time Table
-Date:03-12-2026
-AIM
+##Ex02 Time Table##
+##Date:03-12-2026##
+##AIM##
 To write a html webpage page to display your slot timetable.
 
 ALGORITHM
